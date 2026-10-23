@@ -40,71 +40,6 @@ export const productsData = [
         ]
       },
       {
-        id: "ss-chemical-storage-tank",
-        name: "SS Chemical Storage Tank",
-        images: [
-          "/images/products/ss-chemical-storage-tank-1.png",
-          "/images/products/ss-chemical-storage-tank-2.png",
-          "/images/products/ss-chemical-storage-tank-3.png",
-          "/images/products/ss-chemical-storage-tank-4.png"
-        ],
-        description: "Stainless steel storage tanks designed for chemical storage applications where stainless steel construction is specified.",
-        specifications: [
-          { label: "Capacity", value: "1000 Litre Ltr" },
-          { label: "Application", value: "Storage" },
-          { label: "Condition", value: "NEW" },
-          { label: "Usage", value: "Industrial" },
-          { label: "Product Type", value: "Chemical Storage Tank" },
-          { label: "Color", value: "Silver" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Unit" },
-          { label: "Payment Terms", value: "Cash in Advance (CID)" },
-          { label: "Supply Ability", value: "10 Units Per Month" },
-          { label: "Delivery Time", value: "7 Days" },
-          { label: "Main Domestic Market", value: "All India" }
-        ],
-        faqs: [
-          { q: "What is the capacity of the SS Chemical Storage Tank?", a: "The capacity of the SS Chemical Storage Tank is 1000 litres." },
-          { q: "What is the condition of the tank?", a: "The tank is brand new and in excellent condition." },
-          { q: "What is the application of the SS Chemical Storage Tank?", a: "The tank is designed for storage purposes and is suitable for storing a range of chemicals." },
-          { q: "What is the color of the tank?", a: "The tank has a silver finish." },
-          { q: "What is the usage of the SS Chemical Storage Tank?", a: "The tank is designed for industrial use and is ideal for storing chemicals." }
-        ]
-      },
-      {
-        id: "ms-chemical-storage-tank",
-        name: "MS Chemical Storage Tank",
-        images: [
-          "/images/products/ms-chemical-storage-tank-1.png",
-          "/images/products/ms-chemical-storage-tank-2.png",
-          "/images/products/ms-chemical-storage-tank-3.png",
-          "/images/products/ms-chemical-storage-tank-4.png"
-        ],
-        description: "Mild steel chemical storage tanks manufactured for industrial storage applications, with dimensions and configuration available according to the required specification.",
-        specifications: [
-          { label: "Condition", value: "NEW" },
-          { label: "Capacity", value: "1000 Litre Ltr" },
-          { label: "Application", value: "Chemical Storage" },
-          { label: "Usage", value: "Industrial" },
-          { label: "Color", value: "Silver" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Unit" },
-          { label: "Payment Terms", value: "Cash in Advance (CID)" },
-          { label: "Supply Ability", value: "10 Units Per Month" },
-          { label: "Delivery Time", value: "5-7 Days" },
-          { label: "Main Domestic Market", value: "All India" }
-        ],
-        faqs: [
-          { q: "What is the capacity of the MS Chemical Storage Tank?", a: "The tank has a capacity of 1000 litres." },
-          { q: "What is the colour of the tank?", a: "The tank comes in a silver colour." },
-          { q: "What is the application of this tank?", a: "The tank is designed for chemical storage in industrial settings." },
-          { q: "Is the tank brand new?", a: "Yes, the tank is a new product and is in excellent condition." },
-          { q: "What type of business is selling this tank?", a: "The MS Chemical Storage Tank is being sold by a manufacturer/supplier." }
-        ]
-      },
-      {
         id: "ug-chemical-storage-under-heat-treatment",
         name: "UG Chemical Storage Under Heat Treatment",
         images: [
@@ -188,8 +123,46 @@ export const productsData = [
   {
     id: "heat-exchanger",
     category: "Heat Exchanger",
-    image: "/images/products/copper-coil-heat-exchanger-1.png",
-    items: []
+    image: "/images/products/heat exchanger-1.png",
+    description: "Heat exchangers transfer heat between two fluids while keeping them separate. AIT Engineers can configure a heat exchanger to suit the required process, operating conditions and installation requirements.",
+    items: [
+      {
+        id: "heat-exchanger",
+        name: "Heat Exchanger",
+        images: [
+          "/images/products/heat exchanger-1.png",
+          "/images/products/heat exchanger-2.png",
+          "/images/products/heat exchanger-3.png"
+        ],
+        price: "Available on request",
+        description: "Heat exchangers transfer heat between two fluids while keeping them separate. AIT Engineers can configure a heat exchanger to suit the required process, operating conditions and installation requirements.",
+        specifications: [
+          { label: "Application", value: "Heating and cooling of process fluids" },
+          { label: "Condition", value: "New" },
+          { label: "Capacity", value: "As per application and design" },
+          { label: "Usage", value: "Industrial" },
+          { label: "Product Type", value: "Heat Exchanger" },
+          { label: "Design / Material", value: "As per process requirements" },
+          { label: "Flow Arrangement", value: "As per configuration" },
+          { label: "Colour", value: "As per finish" }
+        ],
+        tradeInformation: [
+          { label: "Minimum Order Quantity", value: "1 unit" },
+          { label: "Price", value: "Available on request" },
+          { label: "Payment Terms", value: "As mutually agreed" },
+          { label: "Supply Ability", value: "Confirm at the time of enquiry" },
+          { label: "Delivery Time", value: "Depends on design and order specifications" },
+          { label: "Main Domestic Market", value: "All India" }
+        ],
+        faqs: [
+          { q: "What is a heat exchanger used for?", a: "It transfers heat between fluids to heat or cool them in industrial processes." },
+          { q: "Can the heat exchanger be customized?", a: "Yes. Its design and configuration can be selected based on the process, fluid properties, operating conditions and installation requirements." },
+          { q: "What information is needed to select a heat exchanger?", a: "Share the fluids involved, required flow rates, inlet and outlet temperatures, operating pressure and available installation space. The engineering team can use these details to assess a suitable configuration." },
+          { q: "Does the heat exchanger keep the fluids separate?", a: "Yes. Heat transfers through the exchanger’s separating surface, while the fluids flow through their respective passages." },
+          { q: "Who manufactures or supplies the heat exchanger?", a: "AIT Engineers is listed as the supplier. Contact the company to confirm manufacturing details, design options and availability for your application." }
+        ]
+      }
+    ]
   },
   {
     id: "fly-ash-storage-silo",
@@ -264,196 +237,6 @@ export const productsData = [
         ]
       },
       { id: "fly-ash-storage-silo", name: "Fly Ash Storage Silo", image: "/placeholder.jpg" }
-    ]
-  },
-  {
-    id: "cement-silo",
-    category: "Cement Silo",
-    image: "/images/products/vertical-cement-silo-1.png",
-    description: "AIT Engineers manufactures cement silos for industrial cement storage requirements. Different construction materials and silo configurations are available depending on the required application.",
-    items: [
-      {
-        id: "vertical-cement-silo",
-        name: "Vertical Cement Silo",
-        images: [
-          "/images/products/vertical-cement-silo-1.png",
-          "/images/products/vertical-cement-silo-2.png",
-          "/images/products/vertical-cement-silo-3.png",
-          "/images/products/vertical-cement-silo-4.png"
-        ],
-        description: "Vertical silo configuration manufactured for cement storage applications where upright bulk-storage equipment is required.",
-        specifications: [
-          { label: "Product Type", value: "Cement Silo" },
-          { label: "Material", value: "Mild Steel" },
-          { label: "Capacity", value: "3000 Litre Ltr" },
-          { label: "Finish", value: "Painted" },
-          { label: "Color", value: "Blue" },
-          { label: "Usage", value: "Industrial" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Unit" },
-          { label: "Payment Terms", value: "Cash in Advance (CID)" },
-          { label: "Supply Ability", value: "10 Units Per Month" },
-          { label: "Delivery Time", value: "5-7 Days" },
-          { label: "Main Domestic Market", value: "All India" }
-        ],
-        faqs: [
-          { q: "What is the material used for the Vertical Cement Silo?", a: "The Vertical Cement Silo is made of durable mild steel for enhanced strength and longevity." },
-          { q: "What is the storage capacity of this silo?", a: "The silo has an impressive storage capacity of 3000 liters." },
-          { q: "How does the finish of the silo contribute to its durability?", a: "The painted finish not only gives it an appealing blue color but also provides protection against rust and corrosion." },
-          { q: "Is this silo suitable for industrial applications?", a: "Yes, the Vertical Cement Silo is designed specifically for industrial usage to handle materials efficiently." },
-          { q: "What is the design advantage of the silo?", a: "Its vertical design helps optimize space while ensuring easy loading and unloading of materials." }
-        ]
-      },
-      {
-        id: "stainless-steel-cement-silo",
-        name: "Stainless Steel Cement Silo",
-        images: [
-          "/images/products/stainless-steel-cement-silo-1.png",
-          "/images/products/stainless-steel-cement-silo-2.png",
-          "/images/products/stainless-steel-cement-silo-3.png",
-          "/images/products/stainless-steel-cement-silo-4.png"
-        ],
-        description: "Cement silo manufactured in stainless steel for applications where stainless steel construction is specified as part of the project requirement.",
-        specifications: [
-          { label: "Product Type", value: "Cement Silo" },
-          { label: "Material", value: "Stainless Steel" },
-          { label: "Capacity", value: "2500 Litre Ltr" },
-          { label: "Finish", value: "Coated" },
-          { label: "Height", value: "Less than 10 feet Foot (ft)" },
-          { label: "Usage", value: "Industrial" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Unit" },
-          { label: "Payment Terms", value: "Cash in Advance (CID)" },
-          { label: "Supply Ability", value: "10 Units Per Month" },
-          { label: "Delivery Time", value: "5-7 Days" },
-          { label: "Main Domestic Market", value: "All India" }
-        ],
-        faqs: [
-          { q: "What is the capacity of this silo?", a: "The Stainless Steel Cement Silo has a capacity of 2500 litres." },
-          { q: "What is the material of this silo?", a: "This silo is made of stainless steel." },
-          { q: "What is the usage of this product?", a: "This silo is intended for industrial use and is perfect for storing cement, grain, or other materials used in industrial processes." },
-          { q: "What is the finish of this silo?", a: "This silo has been coated for added protection." },
-          { q: "What is the height of this silo?", a: "The height of this silo is less than 10 feet." }
-        ]
-      }
-    ]
-  },
-  {
-    id: "heat-exchanger-coil",
-    category: "Heat Exchanger Coil",
-    image: "/images/products/copper-coil-heat-exchanger-2.png",
-    description: "AIT Engineers supplies heat exchanger coil configurations for industrial heat-transfer requirements. The available range includes coil and fin-tube arrangements suited to different applications.",
-    items: [
-      {
-        id: "copper-coil-heat-exchanger",
-        name: "Copper Coil Heat Exchanger",
-        images: [
-          "/images/products/copper-coil-heat-exchanger-1.png",
-          "/images/products/copper-coil-heat-exchanger-2.png",
-          "/images/products/copper-coil-heat-exchanger-3.png",
-          "/images/products/copper-coil-heat-exchanger-1.png"
-        ],
-        description: "Coil-type heat exchanger developed for heat-transfer applications where a coil configuration forms part of the equipment requirement.",
-        specifications: [
-          { label: "Material", value: "Aluminium" },
-          { label: "Application", value: "For HVAC and Refrigerator" },
-          { label: "Primary Exchanger Material", value: "Copper" },
-          { label: "Exchanger Tube Shape", value: "Round coil tubes" },
-          { label: "Color", value: "Metallic grey" },
-          { label: "Corrosion Resistance", value: "High" },
-          { label: "Installation", value: "Horizontal mounting" },
-          { label: "Heat Transfer Type", value: "Double Pipe" },
-          { label: "Exchanger Structure", value: "Finned pipe layout" },
-          { label: "Flow Type", value: "Cross Flow" },
-          { label: "Medium Used", value: "Oil" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Piece" },
-          { label: "Supply Ability", value: "10 Pieces Per Month" },
-          { label: "Delivery Time", value: "7 Days" }
-        ],
-        faqs: [
-          { q: "How does the Copper Coil Heat Exchanger improve system efficiency?", a: "Its double pipe, cross-flow design made from copper efficiently transfers heat, optimizing energy use in HVAC and refrigeration systems." },
-          { q: "What applications is this heat exchanger suited for?", a: "It is suitable for HVAC systems, refrigerators, industrial chillers, and any setting requiring reliable thermal regulation." },
-          { q: "Where can this product be installed?", a: "This heat exchanger is designed for horizontal mounting, making it ideal for various mechanical rooms and equipment setups." },
-          { q: "What benefits does the finned pipe layout provide?", a: "The finned structure increases surface area, enhancing heat transfer and resulting in better system performance and efficiency." },
-          { q: "What certification and quality assurances are provided?", a: "All our heat exchangers are manufactured according to industry standards and come with recognized certifications, ensuring high quality and reliability." }
-        ]
-      },
-      {
-        id: "fin-tube-type-heat-exchanger",
-        name: "Fin Tube Type Heat Exchanger",
-        images: [
-          "/images/products/fin-tube-type-heat-exchanger-1.png",
-          "/images/products/fin-tube-type-heat-exchanger-2.png",
-          "/images/products/fin-tube-type-heat-exchanger-3.png",
-          "/images/products/fin-tube-type-heat-exchanger-1.png"
-        ],
-        description: "Heat exchanger using a fin-tube configuration to support heat-transfer requirements in industrial applications.",
-        specifications: [
-          { label: "Material", value: "Aluminium" },
-          { label: "Application", value: "Food Process Industry" },
-          { label: "Flow Type", value: "Cross Flow" },
-          { label: "Primary Function", value: "Heat Recovery" },
-          { label: "Heat Transfer Type", value: "Double Pipe" },
-          { label: "Heat Exchanger Design", value: "Compact" },
-          { label: "Tube Fin Type", value: "Wound" },
-          { label: "Corrosion Resistance", value: "High" },
-          { label: "Tube Orientation", value: "Horizontal" },
-          { label: "Installation", value: "Easy Mounting" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Piece" },
-          { label: "Supply Ability", value: "100 Pieces Per Month" },
-          { label: "Delivery Time", value: "7 Days" }
-        ],
-        faqs: [
-          { q: "How does the double pipe and cross-flow design improve efficiency in the fin tube heat exchanger?", a: "The double pipe and cross-flow design enhances heat transfer efficiency by maximizing the contact area between fluids at different temperatures, thus promoting superior heat recovery and consistent performance." },
-          { q: "What materials are used in manufacturing the fin tube type heat exchanger and why?", a: "Our fin tube heat exchanger is crafted from high-quality aluminium, offering kingly corrosion resistance, lightweight strength, and excellent thermal conductivity, making it ideal for food process industry applications." },
-          { q: "When should a food processing plant consider installing this heat exchanger?", a: "Food processing plants should consider installing this exchanger when aiming to optimize energy recovery, lower operational costs, and improve process reliability through efficient, polished heat transfer solutions." },
-          { q: "Where can I install the fin tube type heat exchanger in my facility?", a: "Owing to its compact size and easy mounting feature, the exchanger can be conveniently installed wherever heat recovery is essential, such as process lines, waste heat recovery locations, or boiler systems within your plant." },
-          { q: "What are the key competitive advantages of using a spiral-wound, horizontal fin tube exchanger?", a: "The spiral-wound, horizontal configuration ensures optimized heat transfer, reduced fouling, easy maintenance, and space-saving installation, all contributing to the product's superior operational benefits." },
-          { q: "How is the sample policy structured and what charges apply?", a: "Samples are provided at a reasonable charge, allowing you to evaluate quality before a full order. Shipping is typically arranged through an FOB port in India, with transparent pricing for all clients." }
-        ]
-      },
-      {
-        id: "finned-tube-heat-exchanger",
-        name: "Finned Tube Heat Exchanger",
-        images: [
-          "/images/products/finned-tube-heat-exchanger-1.png",
-          "/images/products/finned-tube-heat-exchanger-2.png",
-          "/images/products/finned-tube-heat-exchanger-3.png",
-          "/images/products/finned-tube-heat-exchanger-4.png"
-        ],
-        description: "Finned-tube heat exchanger configuration developed for applications requiring heat exchange through an extended surface arrangement.",
-        specifications: [
-          { label: "Material", value: "Aluminium" },
-          { label: "Application", value: "Food Process Industry" },
-          { label: "Flow Type", value: "Cross Flow" },
-          { label: "Primary Function", value: "Heat Recovery" },
-          { label: "Heat Transfer Type", value: "Double Pipe" },
-          { label: "Heat Exchanger Design", value: "Compact" },
-          { label: "Tube Fin Type", value: "Spiral Wound" },
-          { label: "Corrosion Resistance", value: "High" },
-          { label: "Tube Orientation", value: "Horizontal" },
-          { label: "Installation", value: "Easy Mounting" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "1 Piece" },
-          { label: "Supply Ability", value: "100 Pieces Per Month" },
-          { label: "Delivery Time", value: "7 Days" }
-        ],
-        faqs: [
-          { q: "How does the double pipe and cross-flow design improve efficiency in the fin tube heat exchanger?", a: "The double pipe and cross-flow design enhances heat transfer efficiency by maximizing the contact area between fluids at different temperatures, thus promoting superior heat recovery and consistent performance." },
-          { q: "What materials are used in manufacturing the fin tube type heat exchanger and why?", a: "Our fin tube heat exchanger is crafted from high-quality aluminium, offering kingly corrosion resistance, lightweight strength, and excellent thermal conductivity, making it ideal for food process industry applications." },
-          { q: "When should a food processing plant consider installing this heat exchanger?", a: "Food processing plants should consider installing this exchanger when aiming to optimize energy recovery, lower operational costs, and improve process reliability through efficient, polished heat transfer solutions." },
-          { q: "Where can I install the fin tube type heat exchanger in my facility?", a: "Owing to its compact size and easy mounting feature, the exchanger can be conveniently installed wherever heat recovery is essential, such as process lines, waste heat recovery locations, or boiler systems within your plant." },
-          { q: "What are the key competitive advantages of using a spiral-wound, horizontal fin tube exchanger?", a: "The spiral-wound, horizontal configuration ensures optimized heat transfer, reduced fouling, easy maintenance, and space-saving installation, all contributing to the product's superior operational benefits." },
-          { q: "How is the sample policy structured and what charges apply?", a: "Samples are provided at a reasonable charge, allowing you to evaluate quality before a full order. Shipping is typically arranged through an FOB port in India, with transparent pricing for all clients." }
-        ]
-      }
     ]
   },
   {
@@ -572,62 +355,6 @@ export const productsData = [
         ]
       }
     ]
-  },
-  {
-    id: "u-shape-heater",
-    category: "U Shape Heater",
-    image: "/images/products/u-shape-heater-1.png",
-    description: "AIT Engineers supplies U-shape electric heaters for industrial heating requirements. The heater configuration can be selected according to the required installation and heating application.",
-    items: [
-      {
-        id: "u-shape-heater",
-        name: "U Shape Heater",
-        images: [
-          "/images/products/u-shape-heater-1.png",
-          "/images/products/u-shape-heater-2.png",
-          "/images/products/u-shape-heater-3.png",
-          "/images/products/u-shape-heater-4.png"
-        ],
-        description: "Metal-alloy electric heater with a U-shaped configuration, intended for industrial heating applications and available with application-specific power requirements.\n\n**Versatile Application of U Shape Heater**\nAIT Engineers supplies U Shape Heaters for industrial heating applications such as process tanks, oil heating and surface heating of machinery or metal components. The U-shaped configuration supports effective heat transfer and can be selected according to the required installation and operating conditions.\n\n**Industrial Supply & Application Requirements**\nU Shape Heaters can be supplied for different industrial heating requirements, with specifications such as size, configuration and power requirement considered according to the application. Suitable technical details should be shared to ensure the heater configuration matches the intended use.",
-        specifications: [
-          { label: "Usage & Applications", value: "Industrial Heating" },
-          { label: "Type", value: "U Shape Heater" },
-          { label: "Material", value: "Metal Alloy" },
-          { label: "Capacity", value: "Standard" },
-          { label: "Voltage", value: "240 V" },
-          { label: "Power", value: "Customizable" },
-          { label: "Power Source", value: "Electric" },
-          { label: "Input Voltage", value: "240 V" },
-          { label: "Output Voltage", value: "240 V" },
-          { label: "Installation Type", value: "Clamp/Direct Mount" },
-          { label: "Dimension (L*W*H)", value: "Inch (Tube Length)" },
-          { label: "Weight (kg)", value: "Lightweight" },
-          { label: "Color", value: "Metallic Grey" },
-          { label: "Lead Connection", value: "Dual End" },
-          { label: "Frequency", value: "50 Hz" },
-          { label: "Corrosion Resistance", value: "Yes" },
-          { label: "Surface Finish", value: "Galvanized" },
-          { label: "Terminal Type", value: "Screw Type" },
-          { label: "Insulation", value: "High Grade" },
-          { label: "Flexibility", value: "structure" },
-          { label: "Shape", value: "U Shape" },
-          { label: "Max Operating Temperature", value: "650C Max" },
-          { label: "Phase", value: "Single Phase" }
-        ],
-        tradeInformation: [
-          { label: "Minimum Order Quantity", value: "2 Units" },
-          { label: "Supply Ability", value: "500 Units Per Month" },
-          { label: "Delivery Time", value: "7 Days" }
-        ],
-        faqs: [
-          { q: "How does the U Shape Heater enhance industrial heating processes?", a: "The U Shape Heater delivers uniform heat distribution and exceptional thermal efficiency for various industrial processes, making operations faster and more reliable." },
-          { q: "What application surfaces are compatible with this heater?", a: "This heater is ideal for direct mounting on tanks, pipes, and industrial machinery requiring surface or immersion heating, ensuring brilliant heat transfer to metal or liquid mediums." },
-          { q: "When is the best time to choose the customizable power option?", a: "Opt for customizable power options when you have specific heating requirements or unique industrial applications for better energy efficiency and performance." },
-          { q: "Where is this product primarily available and delivered?", a: "Our product is principally available and supplied across the main domestic market in India, with stock ready for immediate delivery to manufacturers and industrial users." },
-          { q: "What are the main benefits of the corrosion-resistant, galvanized finish?", a: "The corrosion-resistant, galvanized surface dramatically extends the heater's lifespan, ensuring both durability and safety in demanding industrial environments." },
-          { q: "How can buyers install the U Shape Heater?", a: "Installation can be performed via clamp or direct mounting using the screw-type terminals, offering flexible and straightforward setup for diverse industrial settings." }
-        ]
-      }
-    ]
   }
 ];
+

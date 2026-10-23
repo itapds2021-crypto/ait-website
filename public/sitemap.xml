@@ -70,18 +70,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aitengineers.com/products/storage-tank/ss-chemical-storage-tank</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/storage-tank/ms-chemical-storage-tank</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://aitengineers.com/products/storage-tank/ug-chemical-storage-under-heat-treatment</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -95,6 +83,20 @@
   </url>
   <url>
     <loc>https://aitengineers.com/products/storage-tank/horizontal-chemical-storage-tank</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Product Category: Heat Exchanger -->
+  <url>
+    <loc>https://aitengineers.com/products/heat-exchanger</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aitengineers.com/products/heat-exchanger/heat-exchanger</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -121,52 +123,6 @@
   </url>
   <url>
     <loc>https://aitengineers.com/products/fly-ash-storage-silo/fly-ash-storage-silo</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Product Category: Cement Silo -->
-  <url>
-    <loc>https://aitengineers.com/products/cement-silo</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/cement-silo/vertical-cement-silo</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/cement-silo/stainless-steel-cement-silo</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Product Category: Heat Exchanger Coil -->
-  <url>
-    <loc>https://aitengineers.com/products/heat-exchanger-coil</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/heat-exchanger-coil/copper-coil-heat-exchanger</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/heat-exchanger-coil/fin-tube-type-heat-exchanger</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/heat-exchanger-coil/finned-tube-heat-exchanger</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -207,20 +163,6 @@
   </url>
   <url>
     <loc>https://aitengineers.com/products/cement-storage-silos/horizontal-storage-tank-cement-silo</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Product Category: U Shape Heater -->
-  <url>
-    <loc>https://aitengineers.com/products/u-shape-heater</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aitengineers.com/products/u-shape-heater/u-shape-heater</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
