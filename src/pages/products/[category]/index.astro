@@ -54,9 +54,9 @@ const { activeCategory, allCategories } = Astro.props;
               <div class="product-grid">
                 {activeCategory.items.map((item) => (
                   <div class="product-card">
-                    {item.images && item.images[0] ? (
+                    {item.image || (item.images && item.images[0]) ? (
                       <div class="card-media">
-                        <img src={item.images[0]} alt={item.name} loading="lazy" class="card-img" />
+                        <img src={item.image || item.images[0]} alt={item.name} loading="lazy" class="card-img" />
                       </div>
                     ) : (
                       <div class="card-img-placeholder">

@@ -52,7 +52,7 @@ import { productsData } from '../data/products.js';
     <div class="shell">
       <div class="category-grid">
         {productsData.map((cat) => {
-          const cardImg = cat.image || (cat.items && cat.items[0]?.images?.[0]);
+          const cardImg = cat.image || (cat.items && (cat.items[0]?.image || cat.items[0]?.images?.[0]));
           return (
             <a href={`/products/${cat.id}/`} class="category-card">
               {cardImg ? (

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { productsData } from '../data/products.js';
 ---
 
 <Layout title="A.I.T Engineers — Industrial Engineering, Fabrication & EPC Solutions" description="A.I.T Engineers delivers engineered process equipment, industrial fabrication and end-to-end project solutions for demanding process industries.">
@@ -135,38 +136,27 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="prod__grid">
-        <a class="prod prod--a" href="/products/fly-ash-storage-silo/" data-reveal>
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/cement-and-fly-ash-storage-silos-1.png" alt="Fly ash storage silos"></span>
-          <span class="prod__body"><span class="prod__t">Fly Ash Storage Silos</span><span class="prod__d">Bulk storage silos with aeration, discharge and support structure.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--b" href="/products/industrial-buoyancy-machine/" data-reveal style="--d:.05s">
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/buoyancy-machine-1.png" alt="Buoyancy machines"></span>
-          <span class="prod__body"><span class="prod__t">Buoyancy Machines</span><span class="prod__d">Semi-automatic, electrically powered industrial equipment.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--c" href="/products/storage-tank/" data-reveal>
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/liquid-oxygen-storage-tank-1.png" alt="Industrial storage tanks"></span>
-          <span class="prod__body"><span class="prod__t">Storage Tanks</span><span class="prod__d">Vertical and horizontal tanks for process and utility duty.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--d" href="/products/storage-tank/liquid-storage-underground-tank/" data-reveal style="--d:.05s">
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/liquid-storage-underground-tank-1.png" alt="Underground storage tanks"></span>
-          <span class="prod__body"><span class="prod__t">Underground Storage Tanks</span><span class="prod__d">Buried tankage with coating systems and anchorage detailing.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--e" href="/products/heat-exchanger/" data-reveal>
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/heat exchanger-1.png" alt="Heat exchangers"></span>
-          <span class="prod__body"><span class="prod__t">Heat Exchangers</span><span class="prod__d">Shell and tube assemblies built to thermal duty.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--f" href="/products/fly-ash-storage-silo/cement-and-fly-ash-storage-silos/" data-reveal style="--d:.05s">
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/cement-and-fly-ash-storage-silos-2.png" alt="Fly ash and cement silos"></span>
-          <span class="prod__body"><span class="prod__t">Fly Ash & Cement Silos</span><span class="prod__d">Bulk silos with discharge and aerated flow systems.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--g" href="/products/cement-storage-silos/cement-processing-silo/" data-reveal style="--d:.1s">
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/cement-processing-silo-1.png" alt="Process equipment"></span>
-          <span class="prod__body"><span class="prod__t">Process Equipment</span><span class="prod__d">Vessels, hoppers and skids engineered to process data.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
-        <a class="prod prod--h" href="/products/cement-storage-silos/" data-reveal>
-          <span class="prod__media chamfer"><img loading="lazy" src="/images/products/cement-multi-storage-silo-1.png" alt="Structural fabrication and multi-storage silos"></span>
-          <span class="prod__body"><span class="prod__t">Structural Fabrication</span><span class="prod__d">Platforms, gantries, supports and access steelwork fabricated to drawing.</span><span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
-        </a>
+        {productsData.map((cat, idx) => {
+          const cardImg = cat.image || (cat.items && (cat.items[0]?.image || cat.items[0]?.images?.[0]));
+          const isWide = productsData.length % 3 === 1 && idx === productsData.length - 1;
+          return (
+            <a
+              class={`prod ${isWide ? 'prod--wide' : ''}`}
+              href={`/products/${cat.id}/`}
+              data-reveal
+              style={idx % 3 !== 0 ? `--d:${(idx % 3) * 0.05}s` : undefined}
+            >
+              <span class="prod__media">
+                {cardImg && <img loading="lazy" src={cardImg} alt={cat.category} />}
+              </span>
+              <span class="prod__body">
+                <span class="prod__t">{cat.category}</span>
+                <span class="prod__d">{cat.description || `Explore our range of ${cat.category.toLowerCase()} solutions.`}</span>
+                <span class="prod__go">Explore Product <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </span>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>

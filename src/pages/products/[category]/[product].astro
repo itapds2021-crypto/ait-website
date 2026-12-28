@@ -34,91 +34,98 @@ const { category, product } = Astro.props;
   </section>
 
   <section class="band band--white" style="padding: 60px 0; min-height: 50vh;">
-    <div class="shell">
+    <div class="shell product-detail-shell">
       <div class="product-detail-grid">
         <div class="product-left-col">
-          <!-- Product Gallery -->
+          <!-- Product Image -->
           <div class="product-gallery">
-            <div class="gallery-layout">
-              <div class="main-image-column">
-                <div class="main-image-container">
-                  <img id="main-product-image" src={product.images ? product.images[0] : (product.image || "/placeholder.jpg")} alt={product.name} />
+            <div class="main-image-container">
+              {(product.image || (product.images && product.images[0]) || category.image) ? (
+                <>
+                  <img id="main-product-image" src={product.image || (product.images ? product.images[0] : category.image)} alt={product.name} title="Click to zoom" />
+                  <button type="button" class="zoom-trigger-btn" id="open-zoom-btn" aria-label="Zoom product image">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span>Zoom</span>
+                  </button>
+                </>
+              ) : (
+                <div class="main-image-placeholder">
+                  <svg viewBox="0 0 40 40" style="width: 72px; height: 72px; color: var(--c-pri, var(--blue, #006A9A));"><use href="#ico-mech"/></svg>
                 </div>
-                
-                <div class="thumbnail-list">
-                  {(product.images || [product.image || "/placeholder.jpg", product.image || "/placeholder.jpg", product.image || "/placeholder.jpg"]).map((img, index) => (
-                    <div class={`gallery-thumbnail ${index === 0 ? 'active' : ''}`} data-src={img}>
-                      <img src={img} alt={`${product.name} thumbnail ${index + 1}`} />
-                    </div>
-                  ))}
-                </div>
-                
-                <p class="gallery-hint">
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color: var(--blue, #006A9A);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                  Hover or click thumbnails to swap
-                </p>
-              </div>
+              )}
             </div>
-          </div>
-          
-          <!-- Inquiry Form -->
-          <div class="inquiry-form-card">
-            <div class="form-title">Tell us about your requirement</div>
-            <div class="form-product-name">{product.name}</div>
-            {product.price && <div class="form-price">Price: {product.price}</div>}
-            
-            <form>
-              <div class="form-row">
-                <div>
-                  <label class="form-label">Quantity</label>
-                  <input type="number" class="form-control" value="1" min="1" />
-                </div>
-                <div>
-                  <label class="form-label">Select Unit</label>
-                  <select class="form-control">
-                    <option>Unit/Units</option>
-                    <option>Pieces</option>
-                    <option>Liters</option>
-                  </select>
-                </div>
-              </div>
-              
-              <div class="qty-btn-group">
-                <button type="button" class="qty-btn">50</button>
-                <button type="button" class="qty-btn">100</button>
-                <button type="button" class="qty-btn">200</button>
-                <button type="button" class="qty-btn">250</button>
-                <button type="button" class="qty-btn">500</button>
-                <button type="button" class="qty-btn">1000+</button>
-              </div>
-              
-              <div style="margin-bottom: 1rem;">
-                <textarea class="form-control" placeholder="Additional detail" rows="3" style="resize: vertical;"></textarea>
-              </div>
-              
-              <div class="phone-input-group">
-                <div class="country-code">
-                  <img src="https://flagcdn.com/w20/in.png" alt="India Flag" width="20" />
-                  <span>+91</span>
-                </div>
-                <input type="tel" class="form-control" placeholder="Mobile number" style="flex: 1;" />
-              </div>
-              
-              <button type="button" class="submit-btn">Submit Now</button>
-            </form>
           </div>
         </div>
         
         <!-- Product Details -->
         <div>
-          <h2 class="h3" style="margin-bottom: 1.5rem;">Product Details</h2>
-          <p style="color: var(--ink-2); margin-bottom: 2rem; line-height: 1.8;">
-            {product.description || `Detailed specifications and features for the ${product.name} will be provided here. This high-quality product is designed and manufactured to meet industry standards.`}
-          </p>
+          <h2 class="h3" style="margin-bottom: 1.25rem;">Product Details</h2>
+          {(product.description
+            ? product.description.split('\n\n')
+            : [`Detailed specifications and features for the ${product.name} will be provided here. This high-quality product is designed and manufactured to meet industry standards.`]
+          ).map((para) => (
+            <p style="color: var(--ink-2); margin-bottom: 1.25rem; line-height: 1.8;">{para}</p>
+          ))}
+
+          {product.overviewNote && (
+            <div class="callout-note">
+              {product.overviewNote}
+            </div>
+          )}
+
+          {product.workingPrinciple && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">Principle of Working</h3>
+              {product.workingPrinciple.steps && product.workingPrinciple.steps.length > 0 && (
+                <ol class="detail-step-list">
+                  {product.workingPrinciple.steps.map((step) => (
+                    <li>
+                      <strong>{step.title}:</strong> {step.detail}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {product.workingPrinciple.points && product.workingPrinciple.points.length > 0 && (
+                <ul class="detail-bullet-list detail-bullet-list--single">
+                  {product.workingPrinciple.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {product.workingPrinciple.note && (
+                <div class="callout-note" style="margin-top: 1rem;">
+                  {product.workingPrinciple.note}
+                </div>
+              )}
+            </div>
+          )}
+
+          {product.components && product.components.length > 0 && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">{product.componentsTitle || "Main Components & Specifications"}</h3>
+              <div class="table-card">
+                <table class="data-table data-table--prose">
+                  <tbody>
+                    {product.components.map((comp) => (
+                      <tr>
+                        <td>{comp.name}</td>
+                        <td>{comp.spec}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {product.specifications && product.specifications.length > 0 && (
             <div style="margin-bottom: 2rem;">
-              <h3 class="section-title">Specifications</h3>
+              <h3 class="section-title">Technical Specifications</h3>
               <div class="table-card">
                 <table class="data-table">
                   <tbody>
@@ -131,6 +138,69 @@ const { category, product } = Astro.props;
                   </tbody>
                 </table>
               </div>
+            </div>
+          )}
+
+          {product.typesGuide && product.typesGuide.length > 0 && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">{product.typesGuideTitle || "Types — Selection Guide"}</h3>
+              <div class="guide-cards">
+                {product.typesGuide.map((item) => (
+                  <div class="guide-card">
+                    <h4 class="guide-card__title">{item.title}</h4>
+                    {item.description && <p class="guide-card__desc">{item.description}</p>}
+                    {item.points && item.points.length > 0 && (
+                      <ul class="guide-card__list">
+                        {item.points.map((pt) => (
+                          <li>{pt}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {product.applications && product.applications.length > 0 && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">Applications</h3>
+              <ul class="detail-bullet-list">
+                {product.applications.map((app) => (
+                  <li>{app}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {product.keyFeatures && product.keyFeatures.length > 0 && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">Key Features</h3>
+              <ul class="detail-bullet-list">
+                {product.keyFeatures.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {product.safetyQuality && (
+            <div style="margin-bottom: 2rem;">
+              <h3 class="section-title">Safety &amp; Quality</h3>
+              <p style="color: var(--ink-2); margin: 0; line-height: 1.8;">{product.safetyQuality}</p>
+            </div>
+          )}
+
+          {product.fabricationPoints && product.fabricationPoints.length > 0 && (
+            <div style="margin-bottom: 2.5rem;">
+              <h3 class="section-title">{product.fabricationTitle || "Fabrication Critical Points"}</h3>
+              <ol class="detail-step-list">
+                {product.fabricationPoints.map((pt) => (
+                  <li>
+                    <strong>{pt.title}:</strong> {pt.detail}
+                  </li>
+                ))}
+              </ol>
             </div>
           )}
 
@@ -195,6 +265,29 @@ const { category, product } = Astro.props;
       </div>
     </div>
   </section>
+
+  {(product.image || (product.images && product.images[0]) || category.image) && (
+    <div id="image-zoom-modal" class="zoom-modal" role="dialog" aria-modal="true" aria-label={`${product.name} image zoom`} hidden>
+      <div class="zoom-toolbar">
+        <span class="zoom-title">{product.name}</span>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-ctrl-btn" id="zoom-out-btn" aria-label="Zoom out">−</button>
+          <span class="zoom-level" id="zoom-level-label">100%</span>
+          <button type="button" class="zoom-ctrl-btn" id="zoom-in-btn" aria-label="Zoom in">+</button>
+          <button type="button" class="zoom-ctrl-btn zoom-ctrl-btn--text" id="zoom-reset-btn">Reset</button>
+          <button type="button" class="zoom-ctrl-btn zoom-ctrl-btn--close" id="zoom-close-btn" aria-label="Close zoom">&times;</button>
+        </div>
+      </div>
+      <div class="zoom-stage" id="zoom-stage">
+        <img
+          id="zoom-modal-img"
+          src={product.image || (product.images ? product.images[0] : category.image)}
+          alt={product.name}
+          draggable="false"
+        />
+      </div>
+    </div>
+  )}
 </Layout>
 
 <style>
@@ -230,111 +323,6 @@ const { category, product } = Astro.props;
   .current {
     color: #fff;
     font-weight: 500;
-  }
-
-  .inquiry-form-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    border: 1px solid #e5e7eb;
-    margin-top: 2rem;
-  }
-  .form-title {
-    font-size: 1rem;
-    color: var(--ink-2);
-    margin-bottom: 1rem;
-  }
-  .form-product-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--ink-1);
-  }
-  .form-price {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #dc2626;
-    margin-bottom: 1.5rem;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-  .form-control {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 1rem;
-    color: var(--ink-1);
-    transition: border-color 0.2s ease;
-    box-sizing: border-box;
-  }
-  .form-control:focus {
-    outline: none;
-    border-color: var(--blue, #006A9A);
-  }
-  .form-label {
-    display: block;
-    font-size: 0.875rem;
-    color: var(--ink-2);
-    margin-bottom: 0.25rem;
-  }
-  .qty-btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  .qty-btn {
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    color: var(--ink-2);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .qty-btn:hover {
-    background: #e5e7eb;
-    color: var(--ink-1);
-  }
-  .submit-btn {
-    width: 100%;
-    background: var(--c-pri, var(--blue, #006A9A));
-    color: #fff;
-    padding: 1rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    margin-top: 1rem;
-  }
-  .submit-btn:hover {
-    background: #005077;
-    transform: translateY(-2px);
-  }
-  .phone-input-group {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  .country-code {
-    width: 100px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background: #f9fafb;
-    box-sizing: border-box;
   }
 
   /* FAQ Accordion Styles */
@@ -378,71 +366,165 @@ const { category, product } = Astro.props;
     padding: 0 1.5rem 1.5rem 1.5rem;
   }
 
-  /* Product Gallery Styles */
+  /* Product Image Styles */
+  .product-detail-shell {
+    max-width: min(1600px, 96vw);
+  }
+  .product-left-col {
+    position: sticky;
+    top: calc(var(--hdr-h) + 24px);
+    width: 100%;
+  }
   .product-gallery {
-    margin-bottom: 2rem;
-  }
-  .gallery-layout {
-    display: block;
-    margin-bottom: 1.5rem;
-  }
-  .thumbnail-list {
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 1rem;
-  }
-  .gallery-thumbnail {
-    width: 90px;
-    height: 90px;
-    border-radius: 8px;
-    border: 2px solid #e5e7eb;
-    overflow: hidden;
-    cursor: pointer;
-    background: #fff;
-    flex-shrink: 0;
-    transition: border-color 0.2s ease;
-  }
-  .gallery-thumbnail img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .gallery-thumbnail:hover, .gallery-thumbnail.active {
-    border-color: var(--blue, #006A9A);
-  }
-  .main-image-column {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
+    margin-bottom: 0;
   }
   .main-image-container {
+    position: relative;
     background: #f9fafb;
     border-radius: 20px;
     overflow: hidden;
+    border: 1px solid #e5e7eb;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e5e7eb;
-    min-height: 400px;
-    margin-bottom: 0.75rem;
   }
   .main-image-container img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: clamp(380px, calc(100vh - var(--hdr-h) - 120px), 540px);
+    display: block;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
   }
-  .gallery-hint {
+  .main-image-container:hover img {
+    transform: scale(1.02);
+  }
+  .zoom-trigger-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(11, 18, 24, 0.78);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+  }
+  .zoom-trigger-btn:hover {
+    background: var(--blue, #006A9A);
+    transform: translateY(-1px);
+  }
+  .zoom-modal[hidden] {
+    display: none;
+  }
+  .zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(5, 8, 11, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+  }
+  .zoom-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 14px 24px;
+    background: rgba(11, 18, 24, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  .zoom-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .zoom-ctrl-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+  .zoom-ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .zoom-ctrl-btn--text {
+    font-size: 0.85rem;
+    padding: 0 12px;
+  }
+  .zoom-ctrl-btn--close {
+    font-size: 1.35rem;
+    margin-left: 6px;
+  }
+  .zoom-level {
+    min-width: 52px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .zoom-stage {
+    flex: 1;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    color: var(--ink-2);
-    font-size: 0.95rem;
-    margin: 0;
+    padding: 24px;
+    user-select: none;
+  }
+  .zoom-stage img {
+    max-width: 92vw;
+    max-height: calc(100vh - 110px);
+    object-fit: contain;
+    border-radius: 10px;
+    transform-origin: center center;
+    transition: transform 0.15s ease-out;
+    cursor: zoom-in;
+  }
+  .zoom-stage img.is-zoomed {
+    cursor: grab;
+  }
+  .zoom-stage img.is-dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+  .main-image-placeholder {
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
   }
 
   /* Table Card Styles */
@@ -490,12 +572,86 @@ const { category, product } = Astro.props;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.95rem;
   }
+  .data-table--prose td:last-child {
+    font-family: inherit;
+    line-height: 1.6;
+  }
+  .callout-note {
+    background: #f0f9ff;
+    border-left: 3px solid var(--blue, #006A9A);
+    padding: 0.9rem 1.15rem;
+    border-radius: 6px;
+    color: #0f172a;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .detail-step-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .detail-step-list strong {
+    color: #0f172a;
+  }
+  .detail-bullet-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.65rem 1.5rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .detail-bullet-list--single {
+    grid-template-columns: 1fr;
+  }
+  .guide-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .guide-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .guide-card__title {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .guide-card__desc {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .guide-card__list {
+    margin: 0.35rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 
   /* Responsive Grid & Layout for Product Details */
   .product-detail-grid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 3.5rem;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3rem;
     align-items: start;
   }
 
@@ -504,8 +660,14 @@ const { category, product } = Astro.props;
       grid-template-columns: 1fr;
       gap: 2.5rem;
     }
-    .main-image-container {
-      min-height: 320px;
+    .product-left-col {
+      position: static;
+    }
+    .main-image-container img {
+      max-height: 420px;
+    }
+    .main-image-placeholder {
+      min-height: 360px;
     }
   }
 
@@ -514,12 +676,13 @@ const { category, product } = Astro.props;
       gap: 1.75rem;
     }
     .main-image-container {
-      min-height: 240px;
       border-radius: 14px;
     }
-    .gallery-thumbnail {
-      width: 68px;
-      height: 68px;
+    .main-image-container img {
+      max-height: 320px;
+    }
+    .main-image-placeholder {
+      min-height: 260px;
     }
     .table-card {
       overflow-x: auto;
@@ -530,35 +693,129 @@ const { category, product } = Astro.props;
       padding: 0.75rem 0.85rem;
       font-size: 0.88rem;
     }
-    .inquiry-form-card {
-      padding: 1.5rem;
-    }
-    .form-row {
-      grid-template-columns: 1fr;
-    }
   }
 </style>
 
 <script>
-  // Add interactive hover/click to swap gallery images
   document.addEventListener('DOMContentLoaded', () => {
-    const mainImage = document.getElementById('main-product-image');
-    const thumbnails = document.querySelectorAll('.gallery-thumbnail');
+    const mainImg = document.getElementById('main-product-image');
+    const openBtn = document.getElementById('open-zoom-btn');
+    const modal = document.getElementById('image-zoom-modal');
+    const modalImg = document.getElementById('zoom-modal-img');
+    const stage = document.getElementById('zoom-stage');
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const resetBtn = document.getElementById('zoom-reset-btn');
+    const closeBtn = document.getElementById('zoom-close-btn');
+    const levelLabel = document.getElementById('zoom-level-label');
 
-    if (mainImage && thumbnails.length > 0) {
-      thumbnails.forEach(thumb => {
-        const swapImage = () => {
-          const src = thumb.getAttribute('data-src');
-          if (src) {
-            mainImage.setAttribute('src', src);
-            thumbnails.forEach(t => t.classList.remove('active'));
-            thumb.classList.add('active');
-          }
-        };
-        
-        thumb.addEventListener('click', swapImage);
-        thumb.addEventListener('mouseenter', swapImage);
-      });
-    }
+    if (!modal || !modalImg || !stage) return;
+
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let isDragging = false;
+    let hasDragged = false;
+    let downX = 0;
+    let downY = 0;
+    let startX = 0;
+    let startY = 0;
+
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 3.5;
+
+    const applyTransform = () => {
+      if (scale <= 1) {
+        tx = 0;
+        ty = 0;
+      }
+      modalImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      modalImg.classList.toggle('is-zoomed', scale > 1);
+      if (levelLabel) {
+        levelLabel.textContent = `${Math.round(scale * 100)}%`;
+      }
+    };
+
+    const setScale = (next) => {
+      scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next));
+      applyTransform();
+    };
+
+    const openModal = () => {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    if (mainImg) mainImg.addEventListener('click', openModal);
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => setScale(scale + 0.5));
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setScale(scale - 0.5));
+    if (resetBtn) resetBtn.addEventListener('click', () => setScale(1));
+
+    stage.addEventListener('click', (e) => {
+      if (e.target === stage) closeModal();
+    });
+
+    modalImg.addEventListener('click', () => {
+      if (hasDragged) {
+        hasDragged = false;
+        return;
+      }
+      setScale(scale > 1 ? 1 : 2);
+    });
+
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setScale(scale + delta);
+    }, { passive: false });
+
+    modalImg.addEventListener('pointerdown', (e) => {
+      if (scale <= 1) return;
+      isDragging = true;
+      hasDragged = false;
+      downX = e.clientX;
+      downY = e.clientY;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      modalImg.classList.add('is-dragging');
+      modalImg.setPointerCapture(e.pointerId);
+    });
+
+    modalImg.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) {
+        hasDragged = true;
+      }
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      applyTransform();
+    });
+
+    const stopDrag = () => {
+      isDragging = false;
+      modalImg.classList.remove('is-dragging');
+    };
+
+    modalImg.addEventListener('pointerup', stopDrag);
+    modalImg.addEventListener('pointercancel', stopDrag);
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === '+' || e.key === '=') setScale(scale + 0.5);
+      else if (e.key === '-') setScale(scale - 0.5);
+      else if (e.key === '0') setScale(1);
+    });
   });
 </script>
