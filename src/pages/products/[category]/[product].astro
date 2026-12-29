@@ -16,6 +16,10 @@ export function getStaticPaths() {
 }
 
 const { category, product } = Astro.props;
+const galleryImages = product.images && product.images.length > 0
+  ? product.images
+  : (product.image || category.image ? [product.image || category.image] : []);
+const hasCarousel = galleryImages.length > 1;
 ---
 
 <Layout title={`${product.name} - A.I.T Engineers`} description={`Learn more about ${product.name}`}>
@@ -40,9 +44,25 @@ const { category, product } = Astro.props;
           <!-- Product Image -->
           <div class="product-gallery">
             <div class="main-image-container">
-              {(product.image || (product.images && product.images[0]) || category.image) ? (
+              {galleryImages.length > 0 ? (
                 <>
-                  <img id="main-product-image" src={product.image || (product.images ? product.images[0] : category.image)} alt={product.name} title="Click to zoom" />
+                  <img
+                    id="main-product-image"
+                    src={galleryImages[0]}
+                    data-images={JSON.stringify(galleryImages)}
+                    alt={product.name}
+                    title="Click to zoom"
+                  />
+                  {hasCarousel && (
+                    <>
+                      <button type="button" class="carousel-nav-btn carousel-nav-btn--prev" id="carousel-prev-btn" aria-label="Previous image">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                      </button>
+                      <button type="button" class="carousel-nav-btn carousel-nav-btn--next" id="carousel-next-btn" aria-label="Next image">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                      </button>
+                    </>
+                  )}
                   <button type="button" class="zoom-trigger-btn" id="open-zoom-btn" aria-label="Zoom product image">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="11" cy="11" r="8"></circle>
@@ -59,6 +79,19 @@ const { category, product } = Astro.props;
                 </div>
               )}
             </div>
+            {hasCarousel && (
+              <div class="carousel-dots" id="carousel-dots" aria-label="Image slides">
+                {galleryImages.map((img, idx) => (
+                  <button
+                    type="button"
+                    class={`carousel-dot ${idx === 0 ? 'is-active' : ''}`}
+                    data-index={idx}
+                    aria-label={`View image ${idx + 1} of ${galleryImages.length}`}
+                    aria-current={idx === 0 ? 'true' : 'false'}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
         
@@ -266,7 +299,7 @@ const { category, product } = Astro.props;
     </div>
   </section>
 
-  {(product.image || (product.images && product.images[0]) || category.image) && (
+  {(galleryImages.length > 0) && (
     <div id="image-zoom-modal" class="zoom-modal" role="dialog" aria-modal="true" aria-label={`${product.name} image zoom`} hidden>
       <div class="zoom-toolbar">
         <span class="zoom-title">{product.name}</span>
@@ -281,7 +314,7 @@ const { category, product } = Astro.props;
       <div class="zoom-stage" id="zoom-stage">
         <img
           id="zoom-modal-img"
-          src={product.image || (product.images ? product.images[0] : category.image)}
+          src={galleryImages[0]}
           alt={product.name}
           draggable="false"
         />
@@ -423,6 +456,54 @@ const { category, product } = Astro.props;
   .zoom-trigger-btn:hover {
     background: var(--blue, #006A9A);
     transform: translateY(-1px);
+  }
+  .carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(11, 18, 24, 0.72);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+  }
+  .carousel-nav-btn:hover {
+    background: var(--blue, #006A9A);
+  }
+  .carousel-nav-btn--prev {
+    left: 14px;
+  }
+  .carousel-nav-btn--next {
+    right: 14px;
+  }
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .carousel-dot.is-active {
+    width: 28px;
+    background: var(--blue, #006A9A);
   }
   .zoom-modal[hidden] {
     display: none;
@@ -699,6 +780,9 @@ const { category, product } = Astro.props;
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const mainImg = document.getElementById('main-product-image');
+    const prevBtn = document.getElementById('carousel-prev-btn');
+    const nextBtn = document.getElementById('carousel-next-btn');
+    const dots = document.querySelectorAll('#carousel-dots .carousel-dot');
     const openBtn = document.getElementById('open-zoom-btn');
     const modal = document.getElementById('image-zoom-modal');
     const modalImg = document.getElementById('zoom-modal-img');
@@ -708,6 +792,33 @@ const { category, product } = Astro.props;
     const resetBtn = document.getElementById('zoom-reset-btn');
     const closeBtn = document.getElementById('zoom-close-btn');
     const levelLabel = document.getElementById('zoom-level-label');
+
+    let images = [];
+    let currentIndex = 0;
+    if (mainImg) {
+      try {
+        images = JSON.parse(mainImg.getAttribute('data-images') || '[]');
+      } catch {
+        images = [];
+      }
+    }
+
+    const showSlide = (idx) => {
+      if (!mainImg || images.length === 0) return;
+      currentIndex = (idx + images.length) % images.length;
+      const src = images[currentIndex];
+      mainImg.setAttribute('src', src);
+      if (modalImg) modalImg.setAttribute('src', src);
+      dots.forEach((dot, i) => {
+        const active = i === currentIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
 
     if (!modal || !modalImg || !stage) return;
 
@@ -742,6 +853,9 @@ const { category, product } = Astro.props;
     };
 
     const openModal = () => {
+      if (mainImg && modalImg) {
+        modalImg.setAttribute('src', mainImg.getAttribute('src') || '');
+      }
       scale = 1;
       tx = 0;
       ty = 0;

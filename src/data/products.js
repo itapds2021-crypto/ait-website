@@ -190,7 +190,7 @@ export const productsData = [
       {
         id: "horizontal-chemical-storage-tank",
         name: "Horizontal Chemical Storage Tank",
-        image: "/images/products/horizontal-chemical-storage-tank.png",
+        image: "/images/products/Horizontal water storage tank.png",
         description: "Horizontal Chemical Storage Tanks are designed for industrial chemical storage in a horizontal configuration. These tanks can be manufactured with suitable materials, protective coatings and optional insulation according to chemical properties and project requirements.",
         workingPrinciple: {
           points: [
@@ -249,6 +249,112 @@ export const productsData = [
           { q: "Can the tank capacity be customized?", a: "Yes, capacity and dimensions can be specified according to project requirements, subject to design approval." },
           { q: "Which materials are suitable for chemical storage?", a: "Carbon steel, stainless steel or suitable lined construction may be used depending on chemical compatibility." },
           { q: "Where are these tanks used?", a: "They are used in chemical plants, manufacturing facilities, pharmaceutical industries and water treatment systems." }
+        ]
+      },
+      {
+        id: "frack-tank",
+        name: "Frack Tank",
+        image: "/images/products/White industrial frac tank.png",
+        description: "AIT Engineers manufactures industrial Frack Tanks designed for temporary storage and handling of water, drilling fluids and other compatible liquids in oil and gas field operations. These tanks feature heavy-duty steel construction, reinforced panels and skid-mounted designs for practical on-site deployment. Capacity, coating and connections can be customized according to project requirements.",
+        specifications: [
+          { label: "Product Type", value: "Industrial Frack Tank" },
+          { label: "Material", value: "Carbon Steel / Mild Steel" },
+          { label: "Tank Configuration", value: "Rectangular, Horizontal" },
+          { label: "Capacity", value: "As per project requirements" },
+          { label: "Mounting", value: "Skid / Trailer Mounted" },
+          { label: "Operating Type", value: "Atmospheric Liquid Storage" },
+          { label: "Surface Finish", value: "Industrial Protective Coating" },
+          { label: "Internal Lining", value: "As per stored fluid requirements" },
+          { label: "Access", value: "Ladder & Safety Handrails" },
+          { label: "Connections", value: "Inlet, Outlet & Drain Connections" },
+          { label: "Dimensions", value: "Customized" },
+          { label: "Testing", value: "As per approved inspection plan" },
+          { label: "Application", value: "Oil & Gas Field Operations" }
+        ],
+        keyFeatures: [
+          "Heavy-duty steel construction",
+          "Reinforced structural panels",
+          "Skid-mounted configuration",
+          "Access ladders and safety handrails",
+          "Customizable capacity and connections",
+          "Protective coating options"
+        ],
+        applications: [
+          "Oil & Gas Field Operations",
+          "Water Storage",
+          "Drilling Fluid Storage",
+          "Industrial Liquid Handling",
+          "Temporary Site Storage",
+          "Oilfield Support Projects"
+        ],
+        faqs: [
+          { q: "What is a Frack Tank?", a: "A Frack Tank is a large industrial tank used for temporary storage and handling of fluids at oil and gas sites." },
+          { q: "What material is used to manufacture Frack Tanks?", a: "Carbon steel or mild steel is commonly used, with protective coatings selected for the intended service." },
+          { q: "Can the tank capacity be customized?", a: "Yes, capacity and dimensions can be designed according to project requirements." },
+          { q: "Is the Frack Tank suitable for site transportation?", a: "Skid-mounted and trailer-mounted configurations can be selected according to mobility and transportation requirements." },
+          { q: "What details are required for an enquiry?", a: "Please provide the required capacity, stored fluid, dimensions, connection requirements and site location." }
+        ]
+      },
+      {
+        id: "horizontal-storage-tank-cement-silo",
+        name: "Vertical Cement Storage Silo",
+        image: "/images/products/horizontal-storage-tank-cement-silo-1.png",
+        description: "Horizontal Cement Storage Silos are designed for bulk cement storage in a horizontal configuration. Their steel construction helps protect cement from moisture and supports controlled material discharge. They are suitable for installations with limited vertical clearance.",
+        workingPrinciple: {
+          points: [
+            "Cement enters through the feeding system.",
+            "The enclosed silo protects stored cement from moisture.",
+            "Level indicators monitor cement quantity, where fitted.",
+            "The discharge system transfers cement to processing equipment.",
+            "Optional dust filters help control airborne particles."
+          ]
+        },
+        componentsTitle: "Main Components",
+        components: [
+          { name: "Steel Shell", spec: "Provides enclosed cement storage." },
+          { name: "Support Frame", spec: "Supports the horizontal silo." },
+          { name: "Feeding Inlet", spec: "Allows cement entry." },
+          { name: "Discharge Outlet", spec: "Enables controlled cement transfer." },
+          { name: "Screw Conveyor", spec: "Assists material discharge, where fitted." },
+          { name: "Dust Filter", spec: "Helps reduce dust emissions." },
+          { name: "Level Indicator", spec: "Monitors stored cement quantity." }
+        ],
+        specifications: [
+          { label: "Product Name", value: "Vertical Cement Storage Silo" },
+          { label: "Product Type", value: "Cement Storage Silo" },
+          { label: "Material", value: "Steel" },
+          { label: "Orientation", value: "Horizontal" },
+          { label: "Finish", value: "Coated" },
+          { label: "Capacity", value: "As per project requirements" },
+          { label: "Discharge System", value: "As per approved design" },
+          { label: "Installation", value: "Above Ground" },
+          { label: "Usage", value: "Industrial" },
+          { label: "Warranty", value: "1 Year" }
+        ],
+        keyFeatures: [
+          "Horizontal storage configuration",
+          "Reduced vertical clearance requirement",
+          "Steel construction",
+          "Enclosed cement storage",
+          "Controlled discharge options",
+          "Custom sizing options",
+          "Dust filtration provisions"
+        ],
+        applications: [
+          "Ready-Mix Concrete Plants",
+          "Cement Processing Facilities",
+          "Concrete Batching Plants",
+          "Precast Concrete Units",
+          "Construction Projects",
+          "Industrial Cement Storage"
+        ],
+        safetyQuality: "Structural support, dust control, moisture protection and suitable discharge arrangements are important for reliable silo operation.",
+        faqs: [
+          { q: "What is a Horizontal Cement Storage Silo?", a: "A steel storage unit designed to store bulk cement in a horizontal arrangement." },
+          { q: "Why is a horizontal silo used?", a: "It is suitable for sites with limited height or vertical clearance." },
+          { q: "Can the storage capacity be customized?", a: "Capacity can be specified according to project requirements, subject to design approval." },
+          { q: "How is cement discharged from the silo?", a: "Depending on the design, screw conveyors or other material handling systems can be used." },
+          { q: "Where is it used?", a: "It is used in concrete batching plants, cement processing facilities and industrial construction projects." }
         ]
       }
     ]
@@ -600,68 +706,6 @@ export const productsData = [
           { q: "Can different cement grades be stored separately?", a: "Yes, individual silo units can be assigned to different compatible cement grades." },
           { q: "Where is the Cement Multi-Storage Silo used?", a: "It is used in cement plants, concrete batching plants, ready-mix concrete facilities and bulk cement terminals." }
         ]
-      },
-      {
-        id: "horizontal-storage-tank-cement-silo",
-        name: "Horizontal Cement Storage Silo",
-        image: "/images/products/horizontal-storage-tank-cement-silo-1.png",
-        description: "Horizontal Cement Storage Silos are designed for bulk cement storage in a horizontal configuration. Their steel construction helps protect cement from moisture and supports controlled material discharge. They are suitable for installations with limited vertical clearance.",
-        workingPrinciple: {
-          points: [
-            "Cement enters through the feeding system.",
-            "The enclosed silo protects stored cement from moisture.",
-            "Level indicators monitor cement quantity, where fitted.",
-            "The discharge system transfers cement to processing equipment.",
-            "Optional dust filters help control airborne particles."
-          ]
-        },
-        componentsTitle: "Main Components",
-        components: [
-          { name: "Steel Shell", spec: "Provides enclosed cement storage." },
-          { name: "Support Frame", spec: "Supports the horizontal silo." },
-          { name: "Feeding Inlet", spec: "Allows cement entry." },
-          { name: "Discharge Outlet", spec: "Enables controlled cement transfer." },
-          { name: "Screw Conveyor", spec: "Assists material discharge, where fitted." },
-          { name: "Dust Filter", spec: "Helps reduce dust emissions." },
-          { name: "Level Indicator", spec: "Monitors stored cement quantity." }
-        ],
-        specifications: [
-          { label: "Product Name", value: "Horizontal Cement Storage Silo" },
-          { label: "Product Type", value: "Cement Storage Silo" },
-          { label: "Material", value: "Steel" },
-          { label: "Orientation", value: "Horizontal" },
-          { label: "Finish", value: "Coated" },
-          { label: "Capacity", value: "As per project requirements" },
-          { label: "Discharge System", value: "As per approved design" },
-          { label: "Installation", value: "Above Ground" },
-          { label: "Usage", value: "Industrial" },
-          { label: "Warranty", value: "1 Year" }
-        ],
-        keyFeatures: [
-          "Horizontal storage configuration",
-          "Reduced vertical clearance requirement",
-          "Steel construction",
-          "Enclosed cement storage",
-          "Controlled discharge options",
-          "Custom sizing options",
-          "Dust filtration provisions"
-        ],
-        applications: [
-          "Ready-Mix Concrete Plants",
-          "Cement Processing Facilities",
-          "Concrete Batching Plants",
-          "Precast Concrete Units",
-          "Construction Projects",
-          "Industrial Cement Storage"
-        ],
-        safetyQuality: "Structural support, dust control, moisture protection and suitable discharge arrangements are important for reliable silo operation.",
-        faqs: [
-          { q: "What is a Horizontal Cement Storage Silo?", a: "A steel storage unit designed to store bulk cement in a horizontal arrangement." },
-          { q: "Why is a horizontal silo used?", a: "It is suitable for sites with limited height or vertical clearance." },
-          { q: "Can the storage capacity be customized?", a: "Capacity can be specified according to project requirements, subject to design approval." },
-          { q: "How is cement discharged from the silo?", a: "Depending on the design, screw conveyors or other material handling systems can be used." },
-          { q: "Where is it used?", a: "It is used in concrete batching plants, cement processing facilities and industrial construction projects." }
-        ]
       }
     ]
   },
@@ -881,6 +925,47 @@ export const productsData = [
           { q: "Can the vessel capacity be customized?", a: "Yes, capacity and dimensions can be specified subject to engineering approval." },
           { q: "How is the vessel orientation selected?", a: "Orientation depends on available space, process requirements, support design and maintenance access." }
         ]
+      },
+      {
+        id: "piping-fabrication-and-erection",
+        name: "Piping Fabrication & Erection",
+        image: "/images/products/Polished stainless steel pipe assembly.png",
+        description: "AIT Engineers provides industrial piping fabrication and erection services for process plants and industrial projects. Our work includes pipe spool fabrication, welding, assembly, on-site installation and support structures according to approved engineering drawings and project specifications.",
+        specifications: [
+          { label: "Service Type", value: "Piping Fabrication & Erection" },
+          { label: "Material", value: "Carbon Steel, Stainless Steel, Alloy Steel" },
+          { label: "Pipe Size", value: "As per project requirements" },
+          { label: "Welding Process", value: "TIG, MIG, ARC, SMAW" },
+          { label: "Components", value: "Pipes, Elbows, Tees, Flanges, Reducers" },
+          { label: "Installation", value: "Shop Fabrication / On-Site Erection" },
+          { label: "Design Standard", value: "ASME B31.3 / Applicable Project Codes" },
+          { label: "Inspection", value: "Visual, NDT & Pressure Testing as specified" },
+          { label: "Surface Finish", value: "Painting, Pickling & Passivation as applicable" },
+          { label: "Application", value: "Industrial Process Piping" }
+        ],
+        keyFeatures: [
+          "Customized piping fabrication",
+          "Industrial welding and assembly",
+          "On-site installation support",
+          "Material selection based on service conditions",
+          "Inspection and testing as per project requirements"
+        ],
+        applications: [
+          "Oil & Gas Plants",
+          "Chemical Industries",
+          "Pharmaceutical Plants",
+          "Power Plants",
+          "Water Treatment Plants",
+          "Petrochemical Industries",
+          "Process Manufacturing Plants"
+        ],
+        faqs: [
+          { q: "What is Piping Fabrication & Erection?", a: "It involves manufacturing pipe assemblies and installing them at the required industrial site." },
+          { q: "Which materials can be used?", a: "Carbon steel, stainless steel and suitable alloy steels can be selected according to process requirements." },
+          { q: "Do you provide on-site installation?", a: "Yes, piping erection can include site assembly, alignment, welding and installation support." },
+          { q: "Can piping systems be customized?", a: "Yes, pipe sizes, layouts, fittings and supports can be fabricated according to approved drawings." },
+          { q: "What details are required for an enquiry?", a: "Provide piping drawings, material grades, pipe sizes, quantities, design conditions and site location." }
+        ]
       }
     ]
   },
@@ -894,6 +979,10 @@ export const productsData = [
         id: "heavy-structure-fabrication",
         name: "Heavy Structure Fabrication",
         image: "/images/products/Freestanding gray steel truss bridge.png",
+        images: [
+          "/images/products/Freestanding gray steel truss bridge.png",
+          "/images/products/Industrial steel access platform.png"
+        ],
         description: "Heavy Structure Fabrication involves manufacturing robust steel structures for industrial plants, infrastructure and construction projects. It includes steel trusses, gantries, platforms, pipe racks and equipment supports fabricated according to approved engineering drawings. AIT Engineers offers customized fabrication solutions based on project dimensions, load requirements and site conditions.",
         specifications: [
           { label: "Product Type", value: "Heavy Steel Structure" },
