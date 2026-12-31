@@ -297,7 +297,7 @@ export const productsData = [
       },
       {
         id: "horizontal-storage-tank-cement-silo",
-        name: "Vertical Cement Storage Silo",
+        name: "Vertical Storage Tank",
         image: "/images/products/horizontal-storage-tank-cement-silo-1.png",
         description: "Horizontal Cement Storage Silos are designed for bulk cement storage in a horizontal configuration. Their steel construction helps protect cement from moisture and supports controlled material discharge. They are suitable for installations with limited vertical clearance.",
         workingPrinciple: {
@@ -320,7 +320,7 @@ export const productsData = [
           { name: "Level Indicator", spec: "Monitors stored cement quantity." }
         ],
         specifications: [
-          { label: "Product Name", value: "Vertical Cement Storage Silo" },
+          { label: "Product Name", value: "Vertical Storage Tank" },
           { label: "Product Type", value: "Cement Storage Silo" },
           { label: "Material", value: "Steel" },
           { label: "Orientation", value: "Horizontal" },
